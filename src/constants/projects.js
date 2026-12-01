@@ -1,7 +1,18 @@
+import nexusPortfolioImage from '../assets/nexus-portfolio.png'
+
 export const projectCards = [
   {
-    id: 'project-one',
+    id: 'nexus-portfolio',
     number: '01',
+    title: 'Nexus Portfolio',
+    category: 'FULL-STACK WEB EXPERIENCE',
+    description: 'A bold portfolio experience with a vivid violet identity and animated honeycomb backdrop.',
+    image: nexusPortfolioImage,
+    link: 'https://codex-nexus-portfolio.vercel.app',
+  },
+  {
+    id: 'project-one',
+    number: '02',
     title: 'Project One',
     category: 'WEB EXPERIENCE',
     description: 'A web experience concept.',
@@ -10,7 +21,7 @@ export const projectCards = [
   },
   {
     id: 'project-two',
-    number: '02',
+    number: '03',
     title: 'Project Two',
     category: 'PRODUCT INTERFACE',
     description: 'A product interface concept.',
@@ -19,7 +30,7 @@ export const projectCards = [
   },
   {
     id: 'project-three',
-    number: '03',
+    number: '04',
     title: 'Project Three',
     category: 'MOTION STUDY',
     description: 'An exploration of motion and interaction.',
@@ -28,7 +39,7 @@ export const projectCards = [
   },
   {
     id: 'project-four',
-    number: '04',
+    number: '05',
     title: 'Project Four',
     category: 'CREATIVE TOOL',
     description: 'A digital tool concept.',
@@ -37,7 +48,7 @@ export const projectCards = [
   },
   {
     id: 'project-five',
-    number: '05',
+    number: '06',
     title: 'Project Five',
     category: 'WEB APPLICATION',
     description: 'A web application concept.',
