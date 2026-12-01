@@ -67,9 +67,8 @@ function ProjectsSection() {
                         {activeProject.technologies.map((technology) => {
                           const TechnologyIcon = technologyIcons[technology]
                           return TechnologyIcon ? (
-                            <span className="project-technology" key={technology} title={technology}>
+                            <span className="project-technology" key={technology} title={technology} aria-label={technology}>
                               <TechnologyIcon aria-hidden="true" />
-                              <small>{technology}</small>
                             </span>
                           ) : null
                         })}

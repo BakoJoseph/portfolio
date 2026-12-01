@@ -366,13 +366,13 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 
 .project-feature-title-row p{margin:6px 0 0;color:rgba(255,255,255,.8);font-size:13px}
 
-.project-technologies{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.project-technologies{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:11px}
 
-.project-technology{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.07);color:#eee8f5}
+.project-technology{display:inline-flex;align-items:center;justify-content:center;color:#eee8f5}
 
-.project-technology svg{font-size:12px;color:#c2a2ff}
+.project-technology svg{font-size:17px;color:#c2a2ff;transition:transform .2s,color .2s}
 
-.project-technology small{font:8px 'DM Mono',monospace;letter-spacing:.02em}
+.project-technology:hover svg{transform:translateY(-2px) scale(1.12);color:#fff}
 
 .project-counter{flex:none;color:#e8e1f2;font:10px 'DM Mono',monospace;letter-spacing:.12em}
 
@@ -407,7 +407,7 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
   .hero{width:calc(100% - 36px);min-height:0;padding:62px 4% 92px;grid-template-columns:1fr;gap:50px}.hero-copy{max-width:520px}.hero h1{font-size:clamp(40px,10vw,60px)}.hero-description{font-size:13px;margin:22px 0 26px}.card-side{max-width:460px}.developer-card-stack{height:330px}.developer-card{padding:23px;border-radius:20px}.card-title{font-size:clamp(25px,7vw,34px)}.card-description{font-size:12px}.card-number{margin-top:20px}.card-footer{margin-top:20px;padding-top:13px}.card-hint{font-size:8px;letter-spacing:.12em}.hero-index{right:5%;bottom:24px;left:5%;font-size:8px}
   .technology-mark{width:42px;height:42px;border-radius:13px;font-size:18px;opacity:.3}.tech-react{left:auto;right:1%;top:7%}.tech-vite{left:1%;right:auto;top:29%}.tech-javascript{left:auto;right:0;bottom:29%}.tech-html,.tech-css{display:none}.tech-framer{left:0;bottom:8%}.tech-python{left:0;top:49%}.tech-docker{left:auto;right:0;bottom:45%}.tech-java{left:auto;right:2%;top:76%}
   .tech-stack-inner{width:calc(100% - 36px);min-height:0;padding:84px 4% 92px;grid-template-columns:1fr;gap:42px}.stack-section-heading h2{font-size:clamp(46px,11vw,66px)}.stack-intro{font-size:13px}.stack-chart{padding:12px 0 0}.stack-ring-grid{grid-template-columns:1fr;gap:10px}.stack-ring-card{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;justify-items:start;padding:13px 0}.stack-ring-visual{width:88px;height:88px;grid-column:1;grid-row:1 / span 2}.stack-ring-count{font-size:20px}.stack-ring-count small{font-size:7px}.stack-ring-title{grid-column:2;grid-row:1;min-height:0;margin:5px 0 8px;text-align:left;font-size:8px}.stack-tool-list{grid-column:2;grid-row:2;justify-content:flex-start;align-self:start;gap:5px}.stack-tool{font-size:9px;padding:6px 4px}.chart-note{font-size:8px}
-  .projects-inner{width:calc(100% - 36px);min-height:560px;padding:76px 0 90px;gap:24px}.projects-heading{align-items:flex-start;flex-direction:column;gap:8px}.projects-heading h2{font-size:clamp(30px,8vw,38px)}.project-gallery{height:clamp(275px,72vw,360px);grid-template-columns:minmax(0,2.6fr) minmax(78px,.9fr);gap:8px}.project-feature{border-radius:21px}.project-feature-copy{padding:15px 14px 14px}.project-category{font-size:9px;margin-bottom:6px}.project-feature-title-row{gap:8px}.project-feature-title-row h3{font-size:clamp(18px,5vw,23px)}.project-feature-title-row p{font-size:11px;line-height:1.45}.project-technologies{gap:5px;margin-top:8px}.project-technology{gap:4px;padding:4px 6px}.project-technology svg{font-size:10px}.project-technology small{font-size:7px}.project-counter{font-size:8px}.project-thumbnails{gap:8px}.project-thumbnail{border-radius:16px}.project-thumbnail-copy{padding:8px;gap:3px}.project-thumbnail-copy strong{font-size:10px}.project-thumbnail-copy small{font-size:7px}
+  .projects-inner{width:calc(100% - 36px);min-height:560px;padding:76px 0 90px;gap:24px}.projects-heading{align-items:flex-start;flex-direction:column;gap:8px}.projects-heading h2{font-size:clamp(30px,8vw,38px)}.project-gallery{height:clamp(275px,72vw,360px);grid-template-columns:minmax(0,2.6fr) minmax(78px,.9fr);gap:8px}.project-feature{border-radius:21px}.project-feature-copy{padding:15px 14px 14px}.project-category{font-size:9px;margin-bottom:6px}.project-feature-title-row{gap:8px}.project-feature-title-row h3{font-size:clamp(18px,5vw,23px)}.project-feature-title-row p{font-size:11px;line-height:1.45}.project-technologies{gap:11px;margin-top:8px}.project-technology svg{font-size:15px}.project-counter{font-size:8px}.project-thumbnails{gap:8px}.project-thumbnail{border-radius:16px}.project-thumbnail-copy{padding:8px;gap:3px}.project-thumbnail-copy strong{font-size:10px}.project-thumbnail-copy small{font-size:7px}
 }
 @media(hover:none){.project-feature-copy,.project-thumbnail-copy{opacity:1;transform:none}.project-feature>img,.project-image-link img{filter:brightness(.55)}.project-thumbnail img{filter:brightness(.5)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
