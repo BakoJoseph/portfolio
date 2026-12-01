@@ -370,9 +370,9 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 
 .project-technology{display:inline-flex;align-items:center;justify-content:center;color:#eee8f5}
 
-.project-technology svg{font-size:17px;color:#c2a2ff;transition:transform .2s,color .2s}
+.project-technology svg{font-size:17px;transition:transform .2s,filter .2s}
 
-.project-technology:hover svg{transform:translateY(-2px) scale(1.12);color:#fff}
+.project-technology:hover svg{transform:translateY(-2px) scale(1.12);filter:brightness(1.25)}
 
 .project-counter{flex:none;color:#e8e1f2;font:10px 'DM Mono',monospace;letter-spacing:.12em}
 

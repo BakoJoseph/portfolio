@@ -4,9 +4,9 @@ import { SiFramer, SiReact, SiVite } from 'react-icons/si'
 import { projectCards } from '../constants/projects.js'
 
 const technologyIcons = {
-  React: SiReact,
-  Vite: SiVite,
-  'Framer Motion': SiFramer,
+  React: { Icon: SiReact, color: '#61dafb' },
+  Vite: { Icon: SiVite, color: '#646cff' },
+  'Framer Motion': { Icon: SiFramer, color: '#0055ff' },
 }
 
 function ProjectsSection() {
@@ -65,12 +65,14 @@ function ProjectsSection() {
                     {activeProject.technologies?.length > 0 && (
                       <div className="project-technologies" aria-label={`Built with ${activeProject.technologies.join(', ')}`}>
                         {activeProject.technologies.map((technology) => {
-                          const TechnologyIcon = technologyIcons[technology]
-                          return TechnologyIcon ? (
+                          const technologyInfo = technologyIcons[technology]
+                          if (!technologyInfo) return null
+                          const { Icon: TechnologyIcon, color } = technologyInfo
+                          return (
                             <span className="project-technology" key={technology} title={technology} aria-label={technology}>
-                              <TechnologyIcon aria-hidden="true" />
+                              <TechnologyIcon style={{ color }} aria-hidden="true" />
                             </span>
-                          ) : null
+                          )
                         })}
                       </div>
                     )}
