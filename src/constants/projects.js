@@ -9,6 +9,7 @@ export const projectCards = [
     description: 'A bold portfolio experience with a vivid violet identity and animated honeycomb backdrop.',
     image: nexusPortfolioImage,
     link: 'https://codex-nexus-portfolio.vercel.app',
+    technologies: ['React', 'Vite', 'Framer Motion'],
   },
   {
     id: 'project-one',

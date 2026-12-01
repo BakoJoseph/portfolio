@@ -1,6 +1,13 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { SiFramer, SiReact, SiVite } from 'react-icons/si'
 import { projectCards } from '../constants/projects.js'
+
+const technologyIcons = {
+  React: SiReact,
+  Vite: SiVite,
+  'Framer Motion': SiFramer,
+}
 
 function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -55,6 +62,19 @@ function ProjectsSection() {
                   <div>
                     <h3>{activeProject.title}</h3>
                     <p>{activeProject.description}</p>
+                    {activeProject.technologies?.length > 0 && (
+                      <div className="project-technologies" aria-label={`Built with ${activeProject.technologies.join(', ')}`}>
+                        {activeProject.technologies.map((technology) => {
+                          const TechnologyIcon = technologyIcons[technology]
+                          return TechnologyIcon ? (
+                            <span className="project-technology" key={technology} title={technology}>
+                              <TechnologyIcon aria-hidden="true" />
+                              <small>{technology}</small>
+                            </span>
+                          ) : null
+                        })}
+                      </div>
+                    )}
                   </div>
                   <span className="project-counter">{activeProject.number}<i> / {String(projectCards.length).padStart(2, '0')}</i></span>
                 </div>
