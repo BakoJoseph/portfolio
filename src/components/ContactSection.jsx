@@ -39,7 +39,7 @@ function ContactSection() {
         <motion.a
           className="contact-cta"
           href={contactLinks.find(({ icon }) => icon === 'email')?.href}
-          variants={{ hidden: { opacity: 0, y: 20, clipPath: 'inset(100% 0 0)' }, visible: { opacity: 1, y: 0, clipPath: 'inset(0% 0 0)', transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } }}
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } }}
           whileHover={{ x: 5 }}
           whileTap={{ scale: 0.98 }}
         >
