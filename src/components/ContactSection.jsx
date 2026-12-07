@@ -12,6 +12,13 @@ const contactIcons = {
   linkedin: FaLinkedinIn,
 }
 
+const contactIconColors = {
+  github: '#f0f6fc',
+  x: '#ffffff',
+  instagram: '#e4405f',
+  linkedin: '#0a66c2',
+}
+
 function ContactSection() {
   return (
     <section className="contact-section" id="contact" data-nav-section="Contact">
@@ -60,7 +67,7 @@ function ContactSection() {
                 whileHover={{ y: -6, scale: 1.08, rotate: icon === 'email' ? 0 : -4 }}
                 whileTap={{ scale: 0.94 }}
               >
-                <Icon aria-hidden="true" />
+                <Icon style={{ color: contactIconColors[icon] }} aria-hidden="true" />
               </motion.a>
             )
           })}
