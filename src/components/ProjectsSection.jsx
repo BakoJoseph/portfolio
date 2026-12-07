@@ -28,7 +28,7 @@ function ProjectCard({ project, index, featured = false, onFeature }) {
       {project.link ? (
         <a className="project-card-image-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}>
           <img
-            className={project.imageFit === 'contain' ? 'project-card-image project-image-contain project-image-hng' : 'project-card-image'}
+            className={project.imageFit === 'contain' ? 'project-card-image project-image-hng' : 'project-card-image'}
             src={project.image}
             alt={`${project.title} project preview`}
             loading="lazy"
