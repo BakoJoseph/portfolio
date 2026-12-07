@@ -25,18 +25,14 @@ function ProjectCard({ project, index, featured = false, onFeature }) {
       viewport={{ once: false, amount: 0.2 }}
       transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }, duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
     >
-      {project.link ? (
-        <a className="project-card-image-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}>
-          <img
-            className={project.imageFit === 'contain' ? 'project-card-image project-image-hng' : 'project-card-image'}
-            src={project.image}
-            alt={`${project.title} project preview`}
-            loading="lazy"
-          />
-        </a>
-      ) : (
-        <img className="project-card-image" src={project.image} alt={`${project.title} project preview`} loading="lazy" />
-      )}
+      <button className="project-card-image-select" type="button" onClick={() => onFeature(project.id)} aria-label={`Show ${project.title} in the featured card`}>
+        <img
+          className={project.imageFit === 'contain' ? 'project-card-image project-image-hng' : 'project-card-image'}
+          src={project.image}
+          alt=""
+          loading="lazy"
+        />
+      </button>
 
       <div className="project-card-copy">
         <div className="project-card-description">
@@ -57,8 +53,7 @@ function ProjectCard({ project, index, featured = false, onFeature }) {
         <div className="project-card-actions">
           <span className="project-counter">{project.number}<i> / {String(projectCards.length).padStart(2, '0')}</i></span>
           {project.repository && <a href={project.repository} target="_blank" rel="noreferrer">SOURCE <span aria-hidden="true">↗</span></a>}
-          {project.link && <a href={project.link} target="_blank" rel="noreferrer">{project.id.includes('api') ? 'LIVE API' : 'OPEN PROJECT'} <span aria-hidden="true">↗</span></a>}
-          {!featured && <button className="project-card-select" type="button" onClick={() => onFeature(project.id)}>FEATURE <span aria-hidden="true">↗</span></button>}
+          {project.link && <a href={project.link} target="_blank" rel="noreferrer">OPEN LIVE <span aria-hidden="true">↗</span></a>}
         </div>
       </div>
     </motion.article>
@@ -113,6 +108,7 @@ function ProjectsSection() {
                 project={featuredProject}
                 index={0}
                 featured
+                onFeature={featureProject}
               />
             )}
           </AnimatePresence>
