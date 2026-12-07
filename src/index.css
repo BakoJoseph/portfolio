@@ -352,7 +352,11 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 
 .project-feature>img,.project-image-link img{z-index:0;filter:brightness(.82);transition:transform .8s cubic-bezier(.2,.75,.25,1),filter .45s ease}
 
+.project-feature img.project-image-contain,.project-thumbnail img.project-image-contain{object-fit:contain;background:#00a9e8}
+
 .project-feature:hover>img,.project-feature:hover .project-image-link img{transform:scale(1.045);filter:brightness(.55)}
+
+.project-feature:hover img.project-image-contain{transform:none;filter:brightness(.55)}
 
 .project-feature-copy{position:absolute;z-index:1;right:0;bottom:0;left:0;padding:23px 25px 21px;background:rgba(5,5,7,.72);backdrop-filter:blur(5px);pointer-events:none;opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.75,.25,1)}
 
@@ -395,6 +399,8 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .project-thumbnail:hover{border-color:rgba(180,150,235,.8)}
 
 .project-thumbnail:hover img{filter:brightness(.48);transform:scale(1.07)}
+
+.project-thumbnail:hover img.project-image-contain{filter:brightness(.5);transform:none}
 
 .project-thumbnail-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:13px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;text-align:left;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.75,.25,1)}
 

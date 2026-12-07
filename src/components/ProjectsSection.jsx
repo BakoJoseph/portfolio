@@ -54,10 +54,10 @@ function ProjectsSection() {
                   rel="noreferrer"
                   aria-label={`Open ${activeProject.title} project`}
                 >
-                  <img src={activeProject.image} alt="" loading="lazy" />
+                  <img className={activeProject.imageFit === 'contain' ? 'project-image-contain' : undefined} src={activeProject.image} alt="" loading="lazy" />
                 </a>
               ) : (
-                <img src={activeProject.image} alt="" loading="lazy" />
+                <img className={activeProject.imageFit === 'contain' ? 'project-image-contain' : undefined} src={activeProject.image} alt="" loading="lazy" />
               )}
               <div className="project-feature-copy">
                 <span className="project-category">{activeProject.category}</span>
@@ -113,7 +113,7 @@ function ProjectsSection() {
                 onClick={() => setActiveIndex(projectCards.findIndex(({ id }) => id === project.id))}
                 aria-label={`Feature ${project.title}: ${project.category}`}
               >
-                <img src={project.image} alt="" loading="lazy" />
+                <img className={project.imageFit === 'contain' ? 'project-image-contain' : undefined} src={project.image} alt="" loading="lazy" />
                 <span className="project-thumbnail-copy">
                   <i>{project.number}</i>
                   <strong>{project.title}</strong>
