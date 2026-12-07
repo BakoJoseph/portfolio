@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { SiFramer, SiReact, SiVite } from 'react-icons/si'
+import { SiFlask, SiFramer, SiMongodb, SiPython, SiReact, SiVite } from 'react-icons/si'
 import { projectCards } from '../constants/projects.js'
 
 const technologyIcons = {
   React: { Icon: SiReact, color: '#61dafb' },
   Vite: { Icon: SiVite, color: '#646cff' },
   'Framer Motion': { Icon: SiFramer, color: '#0055ff' },
+  Python: { Icon: SiPython, color: '#3776ab' },
+  Flask: { Icon: SiFlask, color: '#ffffff' },
+  MongoDB: { Icon: SiMongodb, color: '#47a248' },
 }
 
 function ProjectsSection() {
@@ -74,6 +77,20 @@ function ProjectsSection() {
                             </span>
                           )
                         })}
+                      </div>
+                    )}
+                    {(activeProject.repository || activeProject.link) && (
+                      <div className="project-card-links">
+                        {activeProject.repository && (
+                          <a href={activeProject.repository} target="_blank" rel="noreferrer" aria-label={`${activeProject.title} source repository`}>
+                            SOURCE <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                        {activeProject.link && (
+                          <a href={activeProject.link} target="_blank" rel="noreferrer" aria-label={`Open ${activeProject.title} live project`}>
+                            {activeProject.id.endsWith('-api') ? 'LIVE API' : 'OPEN PROJECT'} <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>
