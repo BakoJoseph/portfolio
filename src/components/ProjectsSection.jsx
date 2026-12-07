@@ -15,10 +15,7 @@ const technologyIcons = {
 function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0)
   const activeProject = projectCards[activeIndex]
-  const sideProjects = [
-    projectCards[(activeIndex + 1) % projectCards.length],
-    projectCards[(activeIndex + 2) % projectCards.length],
-  ]
+  const sideProjects = projectCards.filter((_, index) => index !== activeIndex)
 
   return (
     <section className="projects-section" id="projects" data-nav-section="Work">
