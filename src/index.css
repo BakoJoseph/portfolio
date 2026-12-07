@@ -481,10 +481,13 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 @media(max-width:760px){.about-inner{width:calc(100% - 40px);min-height:0;padding:90px 0;grid-template-columns:1fr;gap:42px}.about-copy h2{padding-right:25px;margin-bottom:28px}.about-paragraph{font-size:13px}.about-disciplines{gap:7px;margin-top:25px}.about-disciplines span{padding:9px;font-size:9px}.about-visual{min-height:360px}.about-portrait-frame{width:min(80%,300px);height:360px}.contact-inner{width:calc(100% - 40px);min-height:640px;padding:90px 0 24px}.contact-inner h2{font-size:clamp(54px,15vw,86px)}.contact-description{max-width:360px;font-size:13px}.contact-inner::before{top:10%;right:-45%;width:95vw}.contact-cta{margin-bottom:20px}.contact-socials{gap:14px;margin:20px 0 42px}.contact-social{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){.about-section::before,.about-section::after,.contact-inner::before,.contact-inner::after{animation:none!important}}
 
-/* Project previews stay as equal, wide cards, matching the requested mobile reference. */
+/* Project previews use one featured card beside three compact cards. */
 .projects-inner{min-height:0;gap:34px}
-.projects-grid{width:min(820px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.project-card{position:relative;width:100%;aspect-ratio:2.75/1;min-height:130px;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:27px;background:#00a9e8;isolation:isolate}
+.projects-showcase{width:100%;height:440px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.9fr);gap:14px}
+.projects-showcase .project-card{position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:27px;background:#00a9e8;isolation:isolate}
+.project-card-featured{height:100%}
+.projects-side-stack{min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:14px}
+.project-card-compact{height:100%}
 .project-card-image-link{position:absolute;inset:0;display:block;overflow:hidden}
 .project-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .3s}
 .project-card-image.project-image-contain{object-fit:contain;background:#00a9e8}
@@ -493,6 +496,9 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .project-card-copy{position:absolute;z-index:1;inset:0;padding:20px 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;background:rgba(8,7,11,.9);color:#fff;opacity:0;transform:translateY(8px);transition:opacity .24s ease,transform .28s ease;pointer-events:none}
 .project-card:hover .project-card-copy,.project-card:focus-within .project-card-copy{opacity:1;transform:translateY(0)}
 .project-card-description{min-width:0}
+.project-card-compact .project-card-copy{padding:12px 14px;gap:10px}
+.project-card-compact .project-card-description p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.project-card-compact .project-technologies{display:none}
 .project-card .project-category{margin-bottom:5px;font-size:9px}
 .project-card-description h3{margin:0;color:#fff;font:600 clamp(16px,2vw,22px)/1.1 'Goodly','Manrope',sans-serif;letter-spacing:-.035em}
 .project-card-description p{max-width:580px;margin:5px 0 0;color:#d0cbd5;font-size:11px;line-height:1.5}
@@ -502,5 +508,5 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .project-card-actions a{color:#d6c0ff;font:9px 'DM Mono',monospace;letter-spacing:.1em;text-decoration:none;white-space:nowrap}
 .project-card-actions a:hover{color:#fff}
 .project-card-actions a span{margin-left:3px}
-@media(max-width:760px){.projects-inner{width:calc(100% - 36px);min-height:0;padding:76px 0 88px;gap:26px}.projects-grid{gap:14px}.project-card{aspect-ratio:2.55/1;min-height:118px;border-radius:24px}.project-card-copy{padding:12px 13px;gap:8px}.project-card-description h3{font-size:16px}.project-card .project-category{font-size:8px}.project-counter{font-size:9px}.project-card-actions{gap:9px}.project-card-actions a{font-size:8px}}
-@media(max-width:390px){.project-card{aspect-ratio:2.35/1;min-height:116px}.project-card-copy{padding:10px}.project-card-actions a{font-size:7px}}
+@media(max-width:760px){.projects-inner{width:calc(100% - 36px);min-height:0;padding:76px 0 88px;gap:26px}.projects-showcase{height:auto;grid-template-columns:minmax(0,1fr);gap:14px}.projects-showcase .project-card{border-radius:24px}.project-card-featured{height:auto;aspect-ratio:2.55/1;min-height:118px}.projects-side-stack{grid-template-rows:none;grid-template-columns:minmax(0,1fr);gap:14px}.project-card-compact{height:auto;aspect-ratio:2.55/1;min-height:118px}.project-card-copy{padding:12px 13px;gap:8px}.project-card-description h3{font-size:16px}.project-card .project-category{font-size:8px}.project-counter{font-size:9px}.project-card-actions{gap:9px}.project-card-actions a{font-size:8px}}
+@media(max-width:390px){.projects-showcase .project-card{aspect-ratio:2.35/1;min-height:116px}.project-card-copy{padding:10px}.project-card-actions a{font-size:7px}}
