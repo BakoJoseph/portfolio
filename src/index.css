@@ -444,19 +444,22 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .contact-inner h2{margin:0;color:#f8f6ff;font:600 clamp(58px,10vw,124px)/.93 'Goodly','Manrope',sans-serif;letter-spacing:-.075em}
 .contact-inner h2 span{color:#a681ff}
 .contact-description{max-width:490px;margin:30px 0;color:#aaa3b2;font-size:14px;line-height:1.8}
-.contact-cta{display:inline-flex;align-items:center;gap:26px;margin-top:8px;padding:15px 18px 15px 22px;border:1px solid rgba(181,148,241,.6);border-radius:999px;background:#3a0ca3;color:#fff;font-size:12px;text-decoration:none;box-shadow:0 8px 36px rgba(58,12,163,.18)}
-.contact-cta svg{font-size:18px;transition:transform .25s}
-.contact-cta:hover svg{transform:translate(3px,-3px)}
+.contact-cta{display:inline-flex;align-items:center;gap:16px;margin-top:8px;padding:10px 0;border:0;background:transparent;color:#f8f6ff;font:600 20px 'Goodly','Manrope',sans-serif;letter-spacing:-.03em;text-decoration:none}
+.contact-cta-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#3a0ca3;color:#fff;transition:background .25s,box-shadow .25s}
+.contact-cta:hover .contact-cta-icon{background:#6c2fe0;box-shadow:0 0 28px rgba(108,47,224,.38)}
+.contact-cta-icon svg{font-size:21px;transition:transform .25s}
+.contact-cta:hover .contact-cta-icon svg{transform:translate(2px,-2px)}
 .contact-socials{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:18px;margin:38px 0 52px}
 .contact-social{width:52px;height:52px;display:grid;place-items:center;padding:0;border:1px solid #2a2631;border-radius:50%;background:#100e14;color:#d8d2df;text-decoration:none;transition:color .2s,border-color .2s,background .2s}
 .contact-social:hover{border-color:#8056c4;background:#17111f;color:#fff}
 .contact-social svg{color:#b28cff;font-size:17px}
-.contact-footer{width:100%;margin-top:auto;padding-top:30px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #24202c;color:#ded8e5;font:9px 'DM Mono',monospace;letter-spacing:.12em}
+.contact-footer{width:100%;margin-top:auto;padding-top:30px;display:flex;align-items:center;justify-content:space-between;border-top:0;color:#ded8e5;font:9px 'DM Mono',monospace;letter-spacing:.12em}
+.contact-footer-wordmark{font:400 14px 'Altron','Arial Black',sans-serif;letter-spacing:.08em}
 .contact-footer i{margin-left:9px;color:#777080;font-style:normal}
-.contact-footer a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(181,148,241,.28);border-radius:999px;background:rgba(255,255,255,.035);color:#c8bfd3;text-decoration:none;transition:color .2s,border-color .2s,background .2s,transform .2s}
-.contact-footer a:hover{transform:translateY(-2px);border-color:rgba(181,148,241,.65);background:rgba(123,53,255,.12);color:#fff}
+.contact-footer .contact-back-top{display:inline-flex;align-items:center;gap:9px;padding:8px 0;border:0;background:transparent;color:#b9a2e5;font:400 12px 'Altron','Arial Black',sans-serif;letter-spacing:.12em;text-decoration:none;transition:color .2s,transform .2s}
+.contact-footer .contact-back-top:hover{transform:translateY(-2px);color:#fff}
 .contact-footer a:focus-visible{outline:2px solid #bd9dff;outline-offset:3px}
-.contact-footer a svg{font-size:10px;transition:transform .2s}
-.contact-footer a:hover svg{transform:translateY(-2px)}
+.contact-footer .contact-back-top svg{font-size:13px;transition:transform .2s}
+.contact-footer .contact-back-top:hover svg{transform:translateY(-3px)}
 @media(max-width:760px){.about-inner{width:calc(100% - 40px);min-height:0;padding:90px 0;grid-template-columns:1fr;gap:42px}.about-copy h2{padding-right:25px;margin-bottom:28px}.about-paragraph{font-size:13px}.about-disciplines{gap:7px;margin-top:25px}.about-disciplines span{padding:9px;font-size:9px}.about-visual{min-height:360px}.about-portrait-frame{width:min(80%,300px);height:360px}.contact-inner{width:calc(100% - 40px);min-height:640px;padding:90px 0 24px}.contact-inner h2{font-size:clamp(54px,15vw,86px)}.contact-description{max-width:360px;font-size:13px}.contact-inner::before{top:10%;right:-45%;width:95vw}.contact-socials{gap:14px;margin:32px 0 42px}.contact-social{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){.about-section::before,.about-section::after,.contact-inner::before,.contact-inner::after{animation:none!important}}
