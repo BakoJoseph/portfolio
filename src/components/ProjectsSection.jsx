@@ -8,11 +8,11 @@ function ProjectsSection() {
       <div className="projects-inner">
         <header className="projects-heading">
           <p className="projects-eyebrow"><span>03 / 04</span> — PROJECTS</p>
-          <h2>Featured projects</h2>
+          <h2>Code in Action</h2>
           <p className="projects-intro">A few things I’ve built across APIs, data, and full-stack web experiences.</p>
         </header>
 
-        <div className="projects-grid" aria-label="Featured projects">
+        <div className="projects-grid" aria-label="Code in Action projects">
           {projectCards.slice(0, 3).map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
 
