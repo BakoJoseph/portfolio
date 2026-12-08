@@ -1,5 +1,4 @@
-import { AnimatePresence, motion, useInView } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { FiArrowUpRight } from 'react-icons/fi'
 import { SiFlask, SiFramer, SiMongodb, SiPython, SiReact, SiVite } from 'react-icons/si'
 import { projectCards } from '../constants/projects.js'
 
@@ -12,118 +11,65 @@ const technologyIcons = {
   MongoDB: { Icon: SiMongodb, color: '#47a248' },
 }
 
-function ProjectCard({ project, index, featured = false, onFeature }) {
+function ProjectCard({ project }) {
   return (
-    <motion.article
-      className={`project-card${featured ? ' project-card-featured' : ' project-card-compact'}`}
-      layout="position"
-      initial={featured ? { opacity: 0, x: 28, scale: 0.97 } : { opacity: 0, y: 18 }}
-      animate={featured ? { opacity: 1, x: 0, y: 0, scale: 1 } : undefined}
-      exit={featured ? { opacity: 0, x: -24, scale: 0.98 } : { opacity: 0, scale: 0.96 }}
-      whileInView={!featured ? { opacity: 1, y: 0 } : undefined}
-      whileHover={{ scale: 1.012 }}
-      viewport={{ once: false, amount: 0.2 }}
-      transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }, duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <button className="project-card-image-select" type="button" onClick={() => onFeature(project.id)} aria-label={`Show ${project.title} in the featured card`}>
-        <img
-          className="project-card-image"
-          src={project.image}
-          alt=""
-          loading="lazy"
-        />
-      </button>
-
-      <div className="project-card-copy">
-        <div className="project-card-description">
+    <article className="project-card">
+      <header className="project-card-header">
+        <span className="project-card-number">{project.number}</span>
+        <div className="project-card-heading-copy">
           <span className="project-category">{project.category}</span>
           <h3>{project.title}</h3>
-          <p>{project.description}</p>
-          {project.technologies?.length > 0 && (
-            <div className="project-technologies" aria-label={`Built with ${project.technologies.join(', ')}`}>
-              {project.technologies.map((technology) => {
-                const technologyInfo = technologyIcons[technology]
-                if (!technologyInfo) return null
-                const { Icon: TechnologyIcon, color } = technologyInfo
-                return <TechnologyIcon className="project-technology-icon" key={technology} title={technology} style={{ color }} aria-label={technology} />
-              })}
-            </div>
-          )}
         </div>
-        <div className="project-card-actions">
-          <span className="project-counter">{project.number}<i> / {String(projectCards.length).padStart(2, '0')}</i></span>
-          {project.repository && <a href={project.repository} target="_blank" rel="noreferrer">SOURCE <span aria-hidden="true">↗</span></a>}
-          {project.link && <a href={project.link} target="_blank" rel="noreferrer">OPEN LIVE <span aria-hidden="true">↗</span></a>}
+      </header>
+
+      <div className="project-card-media">
+        <div className="project-card-image-wrap">
+          <img className="project-card-image" src={project.image} alt={`${project.title} preview`} loading="lazy" />
         </div>
+        {project.link && (
+          <a className="project-card-open" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open live ${project.title}`}>
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
+        )}
       </div>
-    </motion.article>
+
+      <footer className="project-card-footer">
+        <div className="project-technologies" aria-label={`Built with ${project.technologies.join(', ')}`}>
+          {project.technologies.map((technology) => {
+            const technologyInfo = technologyIcons[technology]
+            if (!technologyInfo) return null
+            const { Icon: TechnologyIcon, color } = technologyInfo
+            return <TechnologyIcon key={technology} title={technology} aria-label={technology} style={{ color }} />
+          })}
+        </div>
+        {project.repository && (
+          <a className="project-card-source" href={project.repository} target="_blank" rel="noreferrer">
+            SOURCE <FiArrowUpRight aria-hidden="true" />
+          </a>
+        )}
+      </footer>
+    </article>
   )
 }
 
 function ProjectsSection() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [isPlaying, setIsPlaying] = useState(true)
-  const sectionRef = useRef(null)
-  const isInView = useInView(sectionRef, { amount: 0.2 })
-  const featuredProject = projectCards[activeIndex]
-  const otherProjects = Array.from(
-    { length: Math.max(projectCards.length - 1, 0) },
-    (_, offset) => projectCards[(activeIndex + offset + 1) % projectCards.length],
-  )
-
-  useEffect(() => {
-    if (!isPlaying || !isInView || projectCards.length < 2) return undefined
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((currentIndex) => (currentIndex + 1) % projectCards.length)
-    }, 5500)
-
-    return () => window.clearInterval(timer)
-  }, [isPlaying, isInView])
-
-  const featureProject = (projectId) => {
-    const nextIndex = projectCards.findIndex(({ id }) => id === projectId)
-    if (nextIndex >= 0) setActiveIndex(nextIndex)
-  }
-
   return (
-    <section className="projects-section" id="projects" data-nav-section="Work" ref={sectionRef}>
-      <motion.div
-        className="projects-inner"
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      >
+    <section className="projects-section" id="projects" data-nav-section="Work">
+      <div className="projects-inner">
         <header className="projects-heading">
           <p className="projects-eyebrow"><span>03 / 04</span> — PROJECTS</p>
           <h2>Selected work</h2>
-          <button className="project-autoplay-toggle" type="button" onClick={() => setIsPlaying((playing) => !playing)} aria-label={isPlaying ? 'Pause project rotation' : 'Resume project rotation'}>
-            {isPlaying ? 'PAUSE ROTATION' : 'PLAY ROTATION'}
-          </button>
+          <p className="projects-intro">A few things I’ve built across APIs, data, and full-stack web experiences.</p>
         </header>
 
-        <div className="projects-showcase" aria-label="Selected projects">
-          <AnimatePresence mode="wait" initial={false}>
-            {featuredProject && (
-              <ProjectCard
-                key={featuredProject.id}
-                project={featuredProject}
-                index={0}
-                featured
-                onFeature={featureProject}
-              />
-            )}
-          </AnimatePresence>
-          <div className="projects-side-stack">
-            <AnimatePresence initial={false}>
-              {otherProjects.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index + 1} onFeature={featureProject} />
-              ))}
-            </AnimatePresence>
-          </div>
+        <div className="projects-grid" aria-label="Selected projects">
+          {projectCards.map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
-      </motion.div>
+
+        <a className="projects-see-all" href="https://github.com/BakoJoseph?tab=repositories" target="_blank" rel="noreferrer">
+          See all <FiArrowUpRight aria-hidden="true" />
+        </a>
+      </div>
     </section>
   )
 }
