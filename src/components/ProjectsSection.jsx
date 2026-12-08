@@ -8,7 +8,7 @@ function ProjectsSection() {
       <div className="projects-inner">
         <header className="projects-heading">
           <p className="projects-eyebrow"><span>03 / 04</span> — PROJECTS</p>
-          <h2>Selected work</h2>
+          <h2>Featured projects</h2>
           <p className="projects-intro">A few things I’ve built across APIs, data, and full-stack web experiences.</p>
         </header>
 

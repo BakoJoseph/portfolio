@@ -488,7 +488,7 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .projects-heading h2{font-size:clamp(36px,5vw,52px)}
 .projects-intro{max-width:540px;margin:0;color:#aaa3b2;font-size:14px;line-height:1.65}
 .projects-grid{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
-.project-card{min-width:0;padding:0 12px 14px;border:1px solid #282430;border-radius:20px;background:#100e15;overflow:visible;transition:transform .22s ease,border-color .22s ease}
+.project-card{min-width:0;padding:0 12px 14px;border:1px solid #282430;border-radius:28px;background:#100e15;overflow:visible;transition:transform .22s ease,border-color .22s ease}
 .project-card:hover{transform:translateY(-4px);border-color:rgba(166,129,255,.58)}
 .project-card:nth-child(4){grid-column:2}
 .project-card-header{min-height:68px;margin:0 -12px;padding:14px 17px;display:flex;align-items:center;gap:13px;border-bottom:1px solid #292530}
@@ -497,10 +497,10 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .project-card-header .project-category{display:block;margin:0 0 4px;color:#a681ff;font:8px 'DM Mono',monospace;letter-spacing:.08em}
 .project-card-header h3{margin:0;color:#f6f3fb;font:600 16px/1.2 'Goodly','Manrope',sans-serif;letter-spacing:-.02em}
 .project-card-media{position:relative;margin-top:33px}
-.project-card-media::before,.project-card-media::after{position:absolute;left:16px;right:16px;height:50px;border-radius:16px;background:#1b1723;content:''}
+.project-card-media::before,.project-card-media::after{position:absolute;left:16px;right:16px;height:50px;border-radius:20px;background:#1b1723;content:''}
 .project-card-media::before{top:-29px;z-index:0}
 .project-card-media::after{top:-15px;left:8px;right:8px;z-index:1;background:#26212f}
-.project-card-image-wrap{position:relative;z-index:2;height:auto;aspect-ratio:2.15/1;overflow:hidden;border:1px solid #332b42;border-radius:17px;background:#08070b}
+.project-card-image-wrap{position:relative;z-index:2;height:auto;aspect-ratio:2.15/1;overflow:hidden;border:1px solid #332b42;border-radius:24px;background:#08070b}
 .project-card-image{display:block;width:100%;height:100%;object-fit:contain;transition:transform .3s ease}
 .project-card:hover .project-card-image{transform:scale(1.025)}
 .project-card-open{position:absolute;z-index:3;right:5px;bottom:-11px;width:44px;height:44px;display:grid;place-items:center;border:4px solid #100e15;border-radius:50%;background:#3a0ca3;color:#fff;font-size:20px;text-decoration:none}
