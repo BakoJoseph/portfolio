@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" fill="none">
+  <rect width="1000" height="400" rx="28" fill="#08070B"/>
+  <circle cx="778" cy="184" r="170" fill="#150A2C"/>
+  <circle cx="778" cy="184" r="136" stroke="#3A0CA3" stroke-width="2"/>
+  <circle cx="778" cy="184" r="104" stroke="#6F3ED1" stroke-opacity=".55"/>
+  <text x="72" y="82" fill="#A681FF" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">01 / STAGE ONE</text>
+  <text x="72" y="160" fill="#F8F6FF" font-family="Arial,sans-serif" font-size="52" font-weight="700">Genderize API</text>
+  <text x="74" y="201" fill="#AAA3B2" font-family="Arial,sans-serif" font-size="20">Name based gender prediction</text>
+  <rect x="72" y="265" width="246" height="54" rx="27" fill="#15111D" stroke="#393044"/>
+  <circle cx="101" cy="292" r="6" fill="#A681FF"/>
+  <text x="120" y="299" fill="#D8C9F3" font-family="Arial,sans-serif" font-size="17">FLASK REST ENDPOINT</text>
+  <rect x="663" y="69" width="230" height="230" rx="115" fill="#0C0911" stroke="#3A0CA3" stroke-width="2"/>
+  <text x="778" y="157" text-anchor="middle" fill="#AAA3B2" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">CONFIDENCE</text>
+  <text x="778" y="222" text-anchor="middle" fill="#F8F6FF" font-family="Arial,sans-serif" font-size="56" font-weight="700">98%</text>
+  <text x="778" y="255" text-anchor="middle" fill="#A681FF" font-family="Arial,sans-serif" font-size="16">VALIDATED RESULT</text>
+</svg>

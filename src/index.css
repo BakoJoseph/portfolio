@@ -491,7 +491,6 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .project-card-image-select{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;padding:0;border:0;background:transparent;cursor:pointer}
 .project-card-image-select:focus-visible{outline:2px solid #a681ff;outline-offset:-5px}
 .project-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .3s}
-.project-card-image.project-image-hng{object-fit:cover;object-position:center;filter:hue-rotate(62deg) saturate(.92) brightness(.68)}
 .project-card:hover .project-card-image,.project-card:focus-within .project-card-image{transform:scale(1.025)}
 .project-card:hover .project-card-image.project-image-contain,.project-card:focus-within .project-card-image.project-image-contain{transform:none}
 .project-card-copy{position:absolute;z-index:1;inset:0;padding:20px 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;background:rgba(8,7,11,.9);color:#fff;opacity:0;transform:translateY(8px);transition:opacity .24s ease,transform .28s ease;pointer-events:none}

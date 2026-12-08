@@ -1,4 +1,6 @@
-import hngInternshipImage from '../assets/hng-internship.jpg'
+import genderizeApiCover from '../assets/genderize-api-cover.svg'
+import profileApiCover from '../assets/profile-api-cover.svg'
+import profileApiIIcover from '../assets/profile-api-ii-cover.svg'
 import nexusPortfolioImage from '../assets/nexus-portfolio.png'
 
 export const projectCards = [
@@ -8,8 +10,7 @@ export const projectCards = [
     title: 'Genderize API',
     category: 'STAGE 1 · REST API',
     description: 'A Flask REST API that predicts gender from a name through Genderize.io, with confidence checks, input validation, and clear error handling.',
-    image: hngInternshipImage,
-    imageFit: 'contain',
+    image: genderizeApiCover,
     link: 'https://genderize-api-production-32f6.up.railway.app',
     repository: 'https://github.com/BakoJoseph/genderize-api',
     technologies: ['Python', 'Flask'],
@@ -20,8 +21,7 @@ export const projectCards = [
     title: 'Profile API',
     category: 'STAGE 2 · MAIN BRANCH',
     description: 'Generates profiles from a name using external APIs, classifies age groups and gender, and stores the results in MongoDB.',
-    image: hngInternshipImage,
-    imageFit: 'contain',
+    image: profileApiCover,
     link: 'https://profile-api-production-da51.up.railway.app',
     repository: 'https://github.com/BakoJoseph/profile-api/tree/main',
     technologies: ['Python', 'Flask', 'MongoDB'],
@@ -32,8 +32,7 @@ export const projectCards = [
     title: 'Profile API · Branch II',
     category: 'STAGE 2 · SECOND BRANCH',
     description: 'An expanded profile API with filtering, sorting, pagination, and rule-based natural-language search across demographic data.',
-    image: hngInternshipImage,
-    imageFit: 'contain',
+    image: profileApiIIcover,
     link: 'https://insighta-profile-api-production.up.railway.app',
     repository: 'https://github.com/BakoJoseph/profile-api/tree/profile-api-II',
     technologies: ['Python', 'Flask', 'MongoDB'],

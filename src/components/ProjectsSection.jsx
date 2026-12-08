@@ -27,7 +27,7 @@ function ProjectCard({ project, index, featured = false, onFeature }) {
     >
       <button className="project-card-image-select" type="button" onClick={() => onFeature(project.id)} aria-label={`Show ${project.title} in the featured card`}>
         <img
-          className={project.imageFit === 'contain' ? 'project-card-image project-image-hng' : 'project-card-image'}
+          className="project-card-image"
           src={project.image}
           alt=""
           loading="lazy"
