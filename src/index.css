@@ -488,7 +488,8 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .projects-heading h2{font-size:clamp(36px,5vw,52px)}
 .projects-intro{max-width:540px;margin:0;color:#aaa3b2;font-size:14px;line-height:1.65}
 .projects-grid{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
-.project-card{min-width:0;padding:0 12px 14px;border:1px solid #282430;border-radius:20px;background:#100e15;overflow:visible}
+.project-card{min-width:0;padding:0 12px 14px;border:1px solid #282430;border-radius:20px;background:#100e15;overflow:visible;transition:transform .22s ease,border-color .22s ease}
+.project-card:hover{transform:translateY(-4px);border-color:rgba(166,129,255,.58)}
 .project-card:nth-child(4){grid-column:2}
 .project-card-header{min-height:68px;margin:0 -12px;padding:14px 17px;display:flex;align-items:center;gap:13px;border-bottom:1px solid #292530}
 .project-card-number{color:#a681ff;font:11px 'DM Mono',monospace;letter-spacing:.1em}
@@ -500,8 +501,12 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .project-card-media::before{top:-29px;z-index:0}
 .project-card-media::after{top:-15px;left:8px;right:8px;z-index:1;background:#26212f}
 .project-card-image-wrap{position:relative;z-index:2;height:auto;aspect-ratio:2.15/1;overflow:hidden;border:1px solid #332b42;border-radius:17px;background:#08070b}
-.project-card-image{display:block;width:100%;height:100%;object-fit:contain}
+.project-card-image{display:block;width:100%;height:100%;object-fit:contain;transition:transform .3s ease}
+.project-card:hover .project-card-image{transform:scale(1.025)}
 .project-card-open{position:absolute;z-index:3;right:5px;bottom:-11px;width:44px;height:44px;display:grid;place-items:center;border:4px solid #100e15;border-radius:50%;background:#3a0ca3;color:#fff;font-size:20px;text-decoration:none}
+.project-card-open svg{transition:transform .2s ease}
+.project-card-open:hover{background:#5520c5}
+.project-card-open:hover svg{transform:translate(2px,-2px)}
 .project-card-footer{min-height:38px;margin-top:17px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .project-card-footer .project-technologies{display:flex;align-items:center;gap:12px;margin:0}
 .project-card-footer .project-technologies svg{font-size:16px}
@@ -513,3 +518,14 @@ body{margin:0;min-width:320px;min-height:100vh;background:#08070b
 .project-card-open:focus-visible,.project-card-source:focus-visible,.projects-see-all:focus-visible{outline:2px solid #bd9dff;outline-offset:3px}
 @media(max-width:900px){.projects-inner{width:calc(100% - 64px)}.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project-card:nth-child(4){grid-column:auto}.project-card-image-wrap{aspect-ratio:2.4/1}}
 @media(max-width:560px){.projects-inner{width:calc(100% - 36px);padding:80px 0 84px;gap:32px}.projects-heading h2{font-size:36px}.projects-intro{max-width:360px;font-size:12px}.projects-grid{grid-template-columns:minmax(0,1fr);gap:20px}.project-card:nth-child(4){grid-column:auto}.project-card-image-wrap{aspect-ratio:2.15/1}.project-card-header h3{font-size:18px}}
+.all-projects-page{min-height:100vh;background:#08070b}
+.all-projects-inner{width:min(1100px,calc(100% - 64px));margin:0 auto;padding:42px 0 100px}
+.all-projects-back{display:inline-flex;align-items:center;gap:9px;color:#c7bed2;font-size:13px;text-decoration:none}
+.all-projects-back:hover{color:#fff}
+.all-projects-heading{margin:52px 0 42px;text-align:center}
+.all-projects-heading h1{margin:12px 0;color:#f8f6ff;font:600 clamp(40px,7vw,64px)/1 'Goodly','Manrope',sans-serif;letter-spacing:-.06em}
+.all-projects-heading>p:last-child{max-width:520px;margin:0 auto;color:#aaa3b2;font-size:14px;line-height:1.7}
+.all-projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.all-projects-grid .project-card-image-wrap{aspect-ratio:2.15/1}
+@media(max-width:560px){.all-projects-inner{width:calc(100% - 36px);padding:28px 0 72px}.all-projects-heading{margin:42px 0 30px}.all-projects-grid{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(prefers-reduced-motion:reduce){.project-card,.project-card-image,.project-card-open svg{transition:none!important}.project-card:hover{transform:none}.project-card:hover .project-card-image{transform:none}.project-card-open:hover svg{transform:none}}
