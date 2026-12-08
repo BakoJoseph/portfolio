@@ -16,7 +16,7 @@ function ProjectCard({ project, index, featured = false, onFeature }) {
   return (
     <motion.article
       className={`project-card${featured ? ' project-card-featured' : ' project-card-compact'}`}
-      layout
+      layout="position"
       initial={featured ? { opacity: 0, x: 28, scale: 0.97 } : { opacity: 0, y: 18 }}
       animate={featured ? { opacity: 1, x: 0, y: 0, scale: 1 } : undefined}
       exit={featured ? { opacity: 0, x: -24, scale: 0.98 } : { opacity: 0, scale: 0.96 }}
@@ -66,7 +66,10 @@ function ProjectsSection() {
   const sectionRef = useRef(null)
   const isInView = useInView(sectionRef, { amount: 0.2 })
   const featuredProject = projectCards[activeIndex]
-  const otherProjects = projectCards.filter((_, index) => index !== activeIndex)
+  const otherProjects = Array.from(
+    { length: Math.max(projectCards.length - 1, 0) },
+    (_, offset) => projectCards[(activeIndex + offset + 1) % projectCards.length],
+  )
 
   useEffect(() => {
     if (!isPlaying || !isInView || projectCards.length < 2) return undefined
